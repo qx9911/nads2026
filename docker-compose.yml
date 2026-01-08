@@ -1,0 +1,19 @@
+services:
+  backend:
+    container_name: nads25_backend
+    image: nads25-backend
+    build:
+      context: ./backend
+    command: python app.py
+    ports:
+      - "20010:5000"
+    restart: unless-stopped
+
+  frontend:
+    container_name: nads25_frontend
+    image: nginx:1.29
+    ports:
+      - "20011:80"
+    volumes:
+      - ./frontend/build/web:/usr/share/nginx/html:ro
+    restart: unless-stopped

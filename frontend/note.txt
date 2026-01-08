@@ -1,0 +1,11 @@
+peter@gino25:/home/apps/nads25_full$ curl -s -X POST http://localhost:20010/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"username":"peter","password":"admin123"}'
+{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc2Nzc5MDYyNywianRpIjoiNDk1NGYxOTEtZWU3MS00ODJiLWE0ZDQtYTc5Mjg1MzBhN2JhIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6InBldGVyIiwibmJmIjoxNzY3NzkwNjI3LCJjc3JmIjoiMGU3MTYxOWYtZGQxYi00MjNmLWI3NGItOTA5YmQ3MWJmMjI2IiwiZXhwIjoxNzY3NzkxNTI3LCJyb2xlIjoiYWRtaW4ifQ.wSNvXZObNibIBrysVRXysEF9j7IFNZlUu-bDb_40y-s","role":"admin"}
+
+eter@gino25:/home/apps/nads25_full$ TOKEN=$(curl -s -X POST http://localhost:20010/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"username":"peter","password":"admin123"}' \
+  | sed -n 's/.*"access_token":"\([^"]*\)".*/\1/p')
+peter@gino25:/home/apps/nads25_full$ echo $TOKEN
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc2Nzc5MjE5NywianRpIjoiODg2ZmMyZWMtZGEwZi00MmQyLTg1NGYtZjgwZmJiOGZmODI5IiwidHlwZSI6ImFjY2VzcyIsInN1YiI6InBldGVyIiwibmJmIjoxNzY3NzkyMTk3LCJjc3JmIjoiNzZlNDVjYjYtOWEwMi00MzU5LThkZjktZDVjN2ZkODRjOGFjIiwiZXhwIjoxNzY3NzkzMDk3LCJyb2xlIjoiYWRtaW4ifQ.nuy80RaL3FilBMfF6YHhCCUcRs8BuEtgaX9RJ2eXF5c
