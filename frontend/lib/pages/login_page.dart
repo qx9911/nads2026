@@ -1,36 +1,38 @@
 import 'dart:convert';
-import 'dart:html' as html;
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-import 'admin_home.dart';
 
-class LoginPage extends StatelessWidget {
-  final _userCtrl = TextEditingController();
-  final _passCtrl = TextEditingController();
+import '../services/auth_service.dart';
+import 'reset_password.dart';
 
-  Future<void> login(BuildContext context) async {
+class LoginPage extends StatefulWidget {
+  @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
+  final usernameCtrl = TextEditingController();
+  final passwordCtrl = TextEditingController();
+  String error = "";
+
+  Future<void> login() async {
     final res = await http.post(
-      Uri.parse('http://192.168.16.240:20010/api/auth/login'),
-      headers: {'Content-Type': 'application/json'},
+      Uri.parse("http://localhost:20010/api/auth/login"),
+      headers: {"Content-Type": "application/json"},
       body: jsonEncode({
-        'username': _userCtrl.text,
-        'password': _passCtrl.text,
+        "username": usernameCtrl.text,
+        "password": passwordCtrl.text,
       }),
     );
 
-    if (res.statusCode == 200) {
-      final data = jsonDecode(res.body);
-      html.window.localStorage['access_token'] = data['access_token'];
-      html.window.localStorage['role'] = data['user']['role'];
-
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (_) => AdminHomePage()),
-      );
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Login failed')),
-      );
+    if (res.statusCode != 200) {
+      setState(() => error = "Login failed");
+      return;
     }
+
+    final data = jsonDecode(res.body);
+    AuthService.saveLogin(data["access_token"], data["user"]);
+    setState(() {});
   }
 
   @override
@@ -38,17 +40,47 @@ class LoginPage extends StatelessWidget {
     return Scaffold(
       body: Center(
         child: SizedBox(
-          width: 320,
+          width: 360,
           child: Column(
-            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Text('NADS25 Login', style: TextStyle(fontSize: 22)),
-              TextField(controller: _userCtrl, decoration: const InputDecoration(labelText: 'Username')),
-              TextField(controller: _passCtrl, obscureText: true, decoration: const InputDecoration(labelText: 'Password')),
+              const Text("NADS25 Login", style: TextStyle(fontSize: 22)),
               const SizedBox(height: 16),
+
+              TextField(
+                controller: usernameCtrl,
+                decoration: const InputDecoration(labelText: "Username"),
+              ),
+              TextField(
+                controller: passwordCtrl,
+                decoration: const InputDecoration(labelText: "Password"),
+                obscureText: true,
+              ),
+
+              if (error.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Text(error,
+                      style: const TextStyle(color: Colors.red)),
+                ),
+
+              const SizedBox(height: 16),
+
               ElevatedButton(
-                onPressed: () => login(context),
-                child: const Text('Login'),
+                onPressed: login,
+                child: const Text("Login"),
+              ),
+
+              TextButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => ResetPasswordPage(),
+                    ),
+                  );
+                },
+                child: const Text("Forgot password?"),
               ),
             ],
           ),

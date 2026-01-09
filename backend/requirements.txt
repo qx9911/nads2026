@@ -1,6 +1,6 @@
 flask
-flask-jwt-extended
 flask-cors
+flask-sqlalchemy
+flask-jwt-extended
 pymysql
-cryptography
-werkzeug
+python-dotenv

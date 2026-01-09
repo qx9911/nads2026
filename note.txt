@@ -1,0 +1,22 @@
+peter@gino25:/home/apps/nads25_full$ curl -X POST http://localhost:20010/api/auth/login \
+ -H "Content-Type: application/json" \
+ -d '{"username":"peter","password":"admin123"}'
+{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc2NzkyNDgyMywianRpIjoiYjVlM2ZlMzQtYzhmMC00MWJmLWJhNWEtMDk2ZDM4NGYxM2Q3IiwidHlwZSI6ImFjY2VzcyIsInN1YiI6InBldGVyIiwibmJmIjoxNzY3OTI0ODIzLCJjc3JmIjoiZjdhMDY2ZDEtOTBjNy00YzU1LTg2ZWUtNjM5NWI0ODMxM2Y4IiwiZXhwIjoxNzY3OTI1NzIzLCJ1aWQiOjEsInJvbGUiOiJhZG1pbiJ9.2WaLPu7nf3hD5RiFbGAUyONnnZ3UYvSTG83EIa7S_nI","user":{"email":"hideinrock@gmail.com","employee_no":null,"id":1,"is_active":true,"line_id":null,"name":"peter","phone":null,"role":"admin","username":"peter"}}
+peter@gino25:/home/apps/nads25_full$ # 取得使用者列表
+curl http://localhost:20010/api/users \
+ -H "Authorization: Bearer <access_token>"
+{"msg":"Not enough segments"}
+peter@gino25:/home/apps/nads25_full$ TOKEN="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc2NzkyNDgyMywianRpIjoiYjVlM2ZlMzQtYzhmMC00MWJmLWJhNWEtMDk2ZDM4NGYxM2Q3IiwidHlwZSI6ImFjY2VzcyIsInN1YiI6InBldGVyIiwibmJmIjoxNzY3OTI0ODIzLCJjc3JmIjoiZjdhMDY2ZDEtOTBjNy00YzU1LTg2ZWUtNjM5NWI0ODMxM2Y4IiwiZXhwIjoxNzY3OTI1NzIzLCJ1aWQiOjEsInJvbGUiOiJhZG1pbiJ9.2WaLPu7nf3hD5RiFbGAUyONnnZ3UYvSTG83EIa7S_nI"
+peter@gino25:/home/apps/nads25_full$ curl http://localhost:20010/api/users \
+  -H "Authorization: Bearer $TOKEN"
+[{"email":"hideinrock@gmail.com","employee_no":null,"id":1,"is_active":true,"line_id":null,"name":"peter","phone":null,"role":"admin","username":"peter"},{"email":"","employee_no":null,"id":2,"is_active":true,"line_id":null,"name":"werwer","phone":null,"role":"admin","username":"someone"}]
+peter@gino25:/home/apps/nads25_full$ curl -X POST http://localhost:20010/api/users \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "username": "testuser",
+    "email": "test@local",
+    "password": "1234",
+    "role": "user"
+  }'
+{"email":"test@local","employee_no":null,"id":8,"is_active":true,"line_id":null,"name":null,"phone":null,"role":"user","username":"testuser"}

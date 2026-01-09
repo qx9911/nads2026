@@ -1,19 +1,46 @@
 services:
   backend:
+    build: ./backend
     container_name: nads25_backend
-    image: nads25-backend
-    build:
-      context: ./backend
-    command: python app.py
+    restart: unless-stopped
     ports:
       - "20010:5000"
-    restart: unless-stopped
+    environment:
+      # ===== Database =====
+      DB_HOST: 172.20.60.241
+      DB_PORT: 3306
+      DB_NAME: nads25db
+      DB_USER: peter
+      DB_PASSWORD: xara5463
+
+      # ===== JWT =====
+      JWT_SECRET: nads25-super-secret-key
+
+      # ===== Mail =====
+      MAIL_HOST: smtp.gmail.com
+      MAIL_PORT: 587
+      MAIL_USER: yourgmail@gmail.com
+      MAIL_PASSWORD: gmail-app-password
+      MAIL_FROM: "NADS25 <yourgmail@gmail.com>"
+
+      # ===== Frontend =====
+      FRONTEND_BASE_URL: http://localhost:20011
+
+    networks:
+      - nads25_net
 
   frontend:
-    container_name: nads25_frontend
     image: nginx:1.29
+    container_name: nads25_frontend
+    restart: unless-stopped
     ports:
       - "20011:80"
     volumes:
+      # 只掛 Flutter build/web
       - ./frontend/build/web:/usr/share/nginx/html:ro
-    restart: unless-stopped
+    networks:
+      - nads25_net
+
+networks:
+  nads25_net:
+    driver: bridge

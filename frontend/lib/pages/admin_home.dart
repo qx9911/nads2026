@@ -1,11 +1,25 @@
 import 'package:flutter/material.dart';
-import '../layout/main_layout.dart';
 
-class AdminHomePage extends StatelessWidget {
+import '../services/auth_service.dart';
+import '../widgets/side_bar.dart';
+
+class AdminHome extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return MainLayout(
-      child: const Center(child: Text('Admin Home Page')),
+    return Scaffold(
+      drawer: const SideBar(),
+      appBar: AppBar(
+        title: const Text("Admin Home"),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout),
+            onPressed: () => AuthService.logout(),
+          )
+        ],
+      ),
+      body: const Center(
+        child: Text("Welcome, Admin"),
+      ),
     );
   }
 }
